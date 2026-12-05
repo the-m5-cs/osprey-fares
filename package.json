@@ -1,6 +1,6 @@
 {
   "name": "osprey-fares",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Fare calculator for Osprey Point Ferries, a fictional island ferry company.",
   "main": "src/fares.js",
   "bin": {

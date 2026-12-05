@@ -5,6 +5,17 @@ Sections are written by the release workflow from pull request titles.
 
 <!-- new releases go below this line -->
 
+## [1.1.0] - 2026-12-05
+
+### Added
+
+- Add senior fares (#3)
+
+### Changed
+
+- Fix/release trigger (#2)
+- Add CI and release workflows (#1)
+
 ## [1.0.0] - 2026-11-20
 
 ### Added
