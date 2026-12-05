@@ -1,7 +1,7 @@
 name: Release on merge
 
 on:
-  pull-request:
+  pull_request:
     types: [closed]
     branches: [main]
   workflow_dispatch:
@@ -49,4 +49,3 @@ jobs:
     uses: ./.github/workflows/release-reusable.yml
     with:
       bump: ${{ needs.pick-bump.outputs.bump }}
-      
