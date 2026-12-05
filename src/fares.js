@@ -36,21 +36,25 @@ function quote({ route, adults = 1, children = 0, seniors = 0,  infants = 0, veh
   }
   const vehicleFee = table.vehicleSurcharges[vehicle];
   const multiplier = peak ? table.peakMultiplier : 1;
-  const total = (passengers + vehicleFee) * multiplier;
+  const total = roundCents((passengers + vehicleFee) * multiplier);
 
   return {
     route: r.code,
     from: r.from,
     to: r.to,
-    passengers,
+    passengers: roundCents(passengers),
     vehicleFee,
     peak,
     total,
   };
 }
 
+function roundCents(amount) {
+  return Math.round(amount * 100) / 100;
+}
+
 function formatMoney(amount) {
-  return `$${amount}`;
+  return `$${amount.toFixed(2)}`;
 }
 
 module.exports = { findRoute, listRoutes, quote, formatMoney };
