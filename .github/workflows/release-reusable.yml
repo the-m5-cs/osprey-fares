@@ -81,7 +81,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json CHANGELOG.md
           git commit -m "chore(release): v$VERSION"
-          git tag "V$VERSION"
+          git tag "v$VERSION"
           git push origin HEAD:main "v$VERSION"
       
       - name: Publish Github Release
@@ -89,9 +89,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.bump.outputs.version }}
         run: |
-          gh release create "v$VERSION" dict/* \
+          gh release create "v$VERSION" dist/* \
             --title "osprey-fares v$VERSION" \
             --notes-file release-notes.md
-          echo "## Released v#VERSION" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Released v$VERSION" >> "$GITHUB_STEP_SUMMARY"
           cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
 
