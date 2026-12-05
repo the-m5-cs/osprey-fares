@@ -5,6 +5,12 @@ Sections are written by the release workflow from pull request titles.
 
 <!-- new releases go below this line -->
 
+## [1.1.1] - 2026-12-05
+
+### Fixed
+
+- Round fares to whole cents (#4)
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
