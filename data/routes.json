@@ -1,0 +1,30 @@
+{
+  "currency": "USD",
+  "peakMultiplier": 1.2,
+  "passengerRates": {
+    "adult": 1.0,
+    "child": 0.5,
+    "infant": 0.0
+  },
+  "vehicleSurcharges": {
+    "none": 0,
+    "bicycle": 4.5,
+    "motorbike": 11.0,
+    "car": 28.0,
+    "van": 41.5
+  },
+  "routes": [
+    { "code": "OSP-GUL", "from": "Osprey Point", "to": "Gull Harbor", "minutes": 25, "adultFare": 8.4 },
+    { "code": "OSP-CRN", "from": "Osprey Point", "to": "Cranmoor Island", "minutes": 40, "adultFare": 11.75 },
+    { "code": "OSP-WLK", "from": "Osprey Point", "to": "Whelk Bay", "minutes": 55, "adultFare": 14.1 },
+    { "code": "GUL-CRN", "from": "Gull Harbor", "to": "Cranmoor Island", "minutes": 20, "adultFare": 6.9 },
+    { "code": "GUL-SAL", "from": "Gull Harbor", "to": "Saltmarsh Quay", "minutes": 35, "adultFare": 9.65 },
+    { "code": "CRN-WLK", "from": "Cranmoor Island", "to": "Whelk Bay", "minutes": 30, "adultFare": 8.15 },
+    { "code": "CRN-HRN", "from": "Cranmoor Island", "to": "Heron Rock", "minutes": 15, "adultFare": 5.3 },
+    { "code": "SAL-HRN", "from": "Saltmarsh Quay", "to": "Heron Rock", "minutes": 45, "adultFare": 12.4 },
+    { "code": "WLK-PEL", "from": "Whelk Bay", "to": "Pelican Sound", "minutes": 50, "adultFare": 13.35 },
+    { "code": "OSP-PEL", "from": "Osprey Point", "to": "Pelican Sound", "minutes": 75, "adultFare": 18.9 },
+    { "code": "SAL-PEL", "from": "Saltmarsh Quay", "to": "Pelican Sound", "minutes": 65, "adultFare": 16.7 },
+    { "code": "HRN-GUL", "from": "Heron Rock", "to": "Gull Harbor", "minutes": 30, "adultFare": 7.85 }
+  ]
+}

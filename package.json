@@ -1,0 +1,23 @@
+{
+  "name": "osprey-fares",
+  "version": "1.0.0",
+  "description": "Fare calculator for Osprey Point Ferries, a fictional island ferry company.",
+  "main": "src/fares.js",
+  "bin": {
+    "osprey-fares": "bin/osprey-fares.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "data/",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "private": true
+}
