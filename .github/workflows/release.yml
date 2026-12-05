@@ -1,0 +1,52 @@
+name: Release on merge
+
+on:
+  pull-request:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Which part of the version to raise"
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  pick-bump:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true &&
+      (contains(github.event.pull_request.labels.*.name, 'release:major') ||
+      contains(github.event.pull_request.labels.*.name, 'release:minor') ||
+      contains(github.event.pull_request.labels.*.name, 'release:patch')
+      ))
+    runs-on: ubuntu-latest
+    outputs:
+      bump: ${{ steps.pick.outputs.bump }}
+    steps:
+      - id: pick
+        env:
+          MANUAL: ${{ inputs.bump }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+        run: |
+          if [ -n "$MANUAL" ]; then BUMP="$MANUAL"
+          elif [[ " $LABELS " == *" release:major "* ]]; then BUMP="major"
+          elif [[ " $LABELS " == *" release:minor "* ]]; then BUMP="minor"
+          else BUMP="patch"
+          fi
+          echo "Release type: $BUMP"
+          echo "bump=$BUMP" >> "$GITHUB_OUTPUT"
+  
+  release:
+    needs: pick-bump
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-reusable.yml
+    with:
+      bump: ${{ needs.pick-bump.outputs.bump }}
+      

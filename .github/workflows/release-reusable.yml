@@ -1,0 +1,97 @@
+name: Reusable release
+
+on:
+  workflow_call:
+    inputs:
+      bump:
+        description: "patch, minor or major"
+        type: string
+        required: true
+      node-version:
+        type: string
+        default: "22"
+    outputs:
+      version:
+        description: "The version that was released"
+        value: ${{ jobs.release.outputs.version }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: write
+    outputs:
+      version: ${{ steps.bump.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with: 
+          ref: main
+          fetch-depth: 0
+        
+      - uses: actions/setup-node@v6
+        with: 
+          node-version: ${{ inputs.node-version }}
+      
+      - name: Install and test
+        run: |
+          npm ci
+          npm test
+      
+      - name: Bump version
+        id: bump
+        env: 
+          BUMP: ${{ inputs.bump }}
+        run: |
+          case "$BUMP" in 
+            patch|minor|major) ;;
+            *) echo "::error::bump must be patch, minor or major, got '$BUMP'"; exit 1 ;;
+          esac
+          npm version "$BUMP" --no-git-tag-version
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Write changelog
+        run: node scripts/changelog.mjs "${{ steps.bump.outputs.version }}"
+
+      - name: Build release files
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          mkdir dist
+          npm pack --pack-destination dist
+          cd dist
+          sha256sum "osprey-fares-$VERSION.tgz" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      
+      - name: Check the package works
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          npm install --global "./dist/osprey-fares-$VERSION.tgz"
+          test "$(osprey-fares --version)" = "$VERSION"
+          osprey-fares quote --route CRN-HRN --adults 2
+      
+      # Now we will save the new version to main and publish the release
+
+      - name: Commit, tag and push
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json CHANGELOG.md
+          git commit -m "chore(release): v$VERSION"
+          git tag "V$VERSION"
+          git push origin HEAD:main "v$VERSION"
+      
+      - name: Publish Github Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          gh release create "v$VERSION" dict/* \
+            --title "osprey-fares v$VERSION" \
+            --notes-file release-notes.md
+          echo "## Released v#VERSION" >> "$GITHUB_STEP_SUMMARY"
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+
