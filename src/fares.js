@@ -14,16 +14,16 @@ function listRoutes() {
   return table.routes.map((r) => ({ ...r }));
 }
 
-function quote({ route, adults = 1, children = 0, infants = 0, vehicle = 'none', peak = false }) {
+function quote({ route, adults = 1, children = 0, seniors = 0,  infants = 0, vehicle = 'none', peak = false }) {
   const r = findRoute(route);
-  const counts = { adult: adults, child: children, infant: infants };
+  const counts = { adult: adults, child: children, senior: seniors, infant: infants };
 
   for (const [type, n] of Object.entries(counts)) {
     if (!Number.isInteger(n) || n < 0) {
       throw new Error(`${type} count must be a whole number of 0 or more`);
     }
   }
-  if (adults + children + infants === 0) {
+  if (adults + children + seniors + infants === 0) {
     throw new Error('A quote needs at least one passenger');
   }
   if (!(vehicle in table.vehicleSurcharges)) {

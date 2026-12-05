@@ -25,6 +25,11 @@ test('children pay half and infants travel free', () => {
   assert.equal(q.passengers, 35.25);
 });
 
+test('seniors pay 70 percent of the adult fare', () => {
+  const q = quote({route: 'OSP-CRN', adults: 0, seniors: 2});
+  assert.equal(q.total, 16.45);
+})
+
 test('adds the vehicle surcharge', () => {
   const q = quote({ route: 'OSP-GUL', vehicle: 'car' });
   assert.equal(q.vehicleFee, 28);

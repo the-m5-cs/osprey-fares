@@ -9,7 +9,7 @@ Fare calculator for Osprey Point Ferries (fictional).
 
 Usage:
   osprey-fares routes
-  osprey-fares quote --route OSP-GUL [--adults 2] [--children 1] [--infants 0]
+  osprey-fares quote --route OSP-GUL [--adults 2] [--children 1] [--seniors 1] [--infants 0]
                      [--vehicle none|bicycle|motorbike|car|van] [--peak]
   osprey-fares --version`;
 
@@ -50,6 +50,7 @@ function main(argv) {
       route: o.route,
       adults: toCount(o.adults, 1),
       children: toCount(o.children, 0),
+      seniors: toCount(o.seniors, 0),
       infants: toCount(o.infants, 0),
       vehicle: o.vehicle || 'none',
       peak: Boolean(o.peak),
